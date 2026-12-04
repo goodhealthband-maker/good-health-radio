@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Good Health — Radio downloads</title>
+  <meta name="description" content="Six-piece post-punk / alt-rock band from London and Cambridge. Listen and download tracks for radio play.">
+  <link rel="icon" href="images/ep-cover.jpg" type="image/jpeg">
+  <style>
+    :root {
+      --bg: #10140f;
+      --bg-card: #1a2118;
+      --ink: #efece2;
+      --muted: #b3b8a8;
+      --faint: #8a907e;
+      --line: #2c3528;
+      --accent: #c9d36a;
+      --accent-ink: #161910;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    header { text-align: center; }
+    .band {
+      font-size: clamp(2.4rem, 9vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin: 0 0 12px;
+    }
+    .lede {
+      margin: 0 auto 24px;
+      max-width: 28em;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 0 32px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+    .cover {
+      display: block;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto 12px;
+      border-radius: 8px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+    .caption {
+      text-align: center;
+      color: var(--faint);
+      font-size: 0.85rem;
+      margin: 0 0 28px;
+    }
+    .note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0 0 28px;
+      text-align: center;
+    }
+    h2 {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--faint);
+      font-weight: 600;
+      margin: 36px 0 14px;
+      border-top: 1px solid var(--line);
+      padding-top: 28px;
+    }
+    .track, .single {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 18px 16px;
+      margin: 0 0 12px;
+    }
+    .track-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .title {
+      font-size: 1.15rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .meta { color: var(--faint); font-size: 0.8rem; white-space: nowrap; }
+    audio {
+      width: 100%;
+      height: 40px;
+      margin: 0 0 12px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .download {
+      display: inline-block;
+      padding: 10px 18px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 650;
+    }
+    .download:hover { filter: brightness(1.06); }
+    .size { color: var(--faint); font-size: 0.8rem; }
+    .single-cover {
+      width: 140px;
+      height: 140px;
+      border-radius: 8px;
+      object-fit: cover;
+      display: block;
+      margin: 0 0 12px;
+    }
+    .pending {
+      color: var(--muted);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+    footer {
+      margin-top: 8px;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); }
+    .fine {
+      color: var(--faint);
+      font-size: 0.8rem;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1 class="band">Good Health</h1>
+      <p class="lede">Six-piece post-punk / alt-rock band from London and Cambridge. Play the tracks here, then download the full-quality WAV for radio.</p>
+      <nav class="socials" aria-label="Good Health online">
+        <a class="pill" href="https://open.spotify.com/artist/2objcL7fVxMyRYpQaTWw6Y" target="_blank" rel="noopener noreferrer">Spotify</a>
+        <a class="pill" href="https://www.youtube.com/@GoodHealthBand" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a class="pill" href="https://www.instagram.com/goodhealth.band/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+      <img class="cover" src="images/ep-cover.jpg" width="800" height="800" alt="Painted cover artwork for The Grass is Turning Green Again: a pale heart-shaped form around a dark centre on a field of green, yellow and blue.">
+      <p class="caption">The Grass is Turning Green Again (EP, January 2025)</p>
+    </header>
+
+    <p class="note">The players stream a smaller preview. Download saves the full WAV from Google Drive.</p>
+
+    <h2>The Grass is Turning Green Again</h2>
+
+    <article class="track">
+      <div class="track-top">
+        <h3 class="title">1. The World</h3>
+        <span class="meta">3:06</span>
+      </div>
+      <audio controls preload="none" title="Preview of The World">
+        <source src="audio/the-world.mp3" type="audio/mpeg">
+        Your browser can’t play this preview. Use the download button instead.
+      </audio>
+      <div class="row">
+        <a class="download" href="https://drive.google.com/uc?export=download&amp;id=1fmMs021SDP5prsyxjvjZLo_d8Z3ZH7mP" target="_blank" rel="noopener noreferrer">Download The World</a>
+        <span class="size">WAV, 54 MB</span>
+      </div>
+    </article>
+
+    <article class="track">
+      <div class="track-top">
+        <h3 class="title">2. Midas</h3>
+        <span class="meta">2:51</span>
+      </div>
+      <audio controls preload="none" title="Preview of Midas">
+        <source src="audio/midas.mp3" type="audio/mpeg">
+        Your browser can’t play this preview. Use the download button instead.
+      </audio>
+      <div class="row">
+        <a class="download" href="https://drive.google.com/uc?export=download&amp;id=1r-qJkuxgxzTqsFYf9OiNabqizT72JsDK" target="_blank" rel="noopener noreferrer">Download Midas</a>
+        <span class="size">WAV, 30 MB</span>
+      </div>
+    </article>
+
+    <article class="track">
+      <div class="track-top">
+        <h3 class="title">3. Nutribullet</h3>
+        <span class="meta">3:37</span>
+      </div>
+      <audio controls preload="none" title="Preview of Nutribullet">
+        <source src="audio/nutribullet.mp3" type="audio/mpeg">
+        Your browser can’t play this preview. Use the download button instead.
+      </audio>
+      <div class="row">
+        <a class="download" href="https://drive.google.com/uc?export=download&amp;id=1UtLyZwB1L7urB01k57N4X4VcjxVaVAoI" target="_blank" rel="noopener noreferrer">Download Nutribullet</a>
+        <span class="size">WAV, 38 MB</span>
+      </div>
+    </article>
+
+    <article class="track">
+      <div class="track-top">
+        <h3 class="title">4. Panther</h3>
+        <span class="meta">4:18</span>
+      </div>
+      <audio controls preload="none" title="Preview of Panther">
+        <source src="audio/panther.mp3" type="audio/mpeg">
+        Your browser can’t play this preview. Use the download button instead.
+      </audio>
+      <div class="row">
+        <a class="download" href="https://drive.google.com/uc?export=download&amp;id=1ShhDJu8_MaymjZw4kyaclwey0aG6Xlza" target="_blank" rel="noopener noreferrer">Download Panther</a>
+        <span class="size">WAV, 68 MB</span>
+      </div>
+    </article>
+
+    <h2>Singles</h2>
+
+    <article class="track">
+      <div class="track-top">
+        <h3 class="title">It’s Only Monday</h3>
+        <span class="meta">3:24 · Single, 2025</span>
+      </div>
+      <audio controls preload="none" title="Preview of It’s Only Monday">
+        <source src="audio/its-only-monday.mp3" type="audio/mpeg">
+        Your browser can’t play this preview. Use the download button instead.
+      </audio>
+      <div class="row">
+        <a class="download" href="https://drive.google.com/uc?export=download&amp;id=1tuvpy-fDrJj0rJ7wnwR794q4eLMD6iFZ" target="_blank" rel="noopener noreferrer">Download It’s Only Monday</a>
+        <span class="size">WAV, 56 MB</span>
+      </div>
+    </article>
+
+    <article class="single">
+      <img class="single-cover" src="images/endling.jpg" width="800" height="800" alt="Cover artwork for Endling: a slightly blurred photograph of a pigeon against a clear blue sky.">
+      <h3 class="title">Endling</h3>
+      <p class="pending">Single, 2026. Audio to follow.</p>
+    </article>
+
+    <article class="single">
+      <img class="single-cover" src="images/the-middle.jpg" width="800" height="800" alt="Cover artwork for The Middle: a collage with pale foliage, a black panel, overlapping blue and pink heart shapes, and small symbols on a cream background.">
+      <h3 class="title">The Middle</h3>
+      <p class="pending">Single, 2025. Audio to follow.</p>
+    </article>
+
+    <h2>Get in touch</h2>
+    <footer>
+      <p>Questions, interviews or session requests: <a href="mailto:goodhealthband@gmail.com">goodhealthband@gmail.com</a></p>
+      <p class="fine">Preview files are compressed MP3s for listening on this page. The download buttons give the original WAV.</p>
+    </footer>
+  </div>
+  <script>
+    document.addEventListener("play", function (event) {
+      var players = document.querySelectorAll("audio");
+      for (var i = 0; i < players.length; i++) {
+        if (players[i] !== event.target) players[i].pause();
+      }
+    }, true);
+  </script>
+</body>
+</html>
