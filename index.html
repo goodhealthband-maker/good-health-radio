@@ -19,12 +19,31 @@
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
+    html { background: var(--bg); }
     body {
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+    }
+    /* Quiet grey wash of the EP painting, behind the whole page. */
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: -2;
+      inset: -48px;
+      background: url("images/ep-cover.jpg") center / cover no-repeat;
+      filter: grayscale(1) blur(32px) brightness(0.8);
+      pointer-events: none;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background: rgba(16, 20, 15, 0.7);
+      pointer-events: none;
     }
     a { color: inherit; }
     .wrap {
@@ -34,11 +53,17 @@
     }
     header { text-align: center; }
     .band {
-      font-size: clamp(2.4rem, 9vw, 3.6rem);
+      margin: 0 0 20px;
+      font-size: clamp(2rem, 8vw, 2.6rem);
       font-weight: 700;
       letter-spacing: -0.04em;
       line-height: 1;
-      margin: 0 0 12px;
+    }
+    .logo {
+      display: block;
+      width: min(100%, 420px);
+      height: auto;
+      margin: 0 auto;
     }
     .lede {
       margin: 0 auto 24px;
@@ -94,12 +119,47 @@
       border-top: 1px solid var(--line);
       padding-top: 28px;
     }
-    .track, .single {
+    .track {
+      position: relative;
+      overflow: hidden;
       background: var(--bg-card);
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 18px 18px 16px;
       margin: 0 0 12px;
+    }
+    /* Artwork sits inside the card, blurred and desaturated, under a dark scrim. */
+    .track::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: -24px;
+      background-color: #242b20;
+      background-image: var(--art);
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      filter: grayscale(1) blur(11px) brightness(1.25) contrast(1.05);
+    }
+    .track::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      background: rgba(12, 16, 11, 0.5);
+    }
+    .track > * {
+      position: relative;
+      z-index: 1;
+    }
+    /* It’s Only Monday has no cover yet: a quiet olive wash, not a fake image. */
+    .track.no-art::before {
+      background-image: none;
+      background:
+        radial-gradient(ellipse 90% 70% at 12% 0%, rgba(201, 211, 106, 0.32), transparent 58%),
+        radial-gradient(ellipse 80% 90% at 100% 100%, rgba(120, 128, 104, 0.45), transparent 52%),
+        linear-gradient(155deg, #3c4534, #1a2118 68%);
+      filter: grayscale(0.55) blur(8px);
     }
     .track-top {
       display: flex;
@@ -116,7 +176,10 @@
     }
     .meta { color: var(--faint); font-size: 0.8rem; white-space: nowrap; }
     audio {
+      display: block;
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       height: 40px;
       margin: 0 0 12px;
     }
@@ -138,19 +201,6 @@
     }
     .download:hover { filter: brightness(1.06); }
     .size { color: var(--faint); font-size: 0.8rem; }
-    .single-cover {
-      width: 140px;
-      height: 140px;
-      border-radius: 8px;
-      object-fit: cover;
-      display: block;
-      margin: 0 0 12px;
-    }
-    .pending {
-      color: var(--muted);
-      margin: 0;
-      font-size: 0.95rem;
-    }
     footer {
       margin-top: 8px;
       color: var(--muted);
@@ -166,7 +216,9 @@
 <body>
   <div class="wrap">
     <header>
-      <h1 class="band">Good Health</h1>
+      <h1 class="band">
+        <img class="logo" src="images/logo-white.png" width="3508" height="1453" alt="Good Health">
+      </h1>
       <p class="lede">Six-piece post-punk / alt-rock band from London and Cambridge. Play the tracks here, then download the full-quality WAV for radio.</p>
       <nav class="socials" aria-label="Good Health online">
         <a class="pill" href="https://open.spotify.com/artist/2objcL7fVxMyRYpQaTWw6Y" target="_blank" rel="noopener noreferrer">Spotify</a>
@@ -177,11 +229,11 @@
       <p class="caption">The Grass is Turning Green Again (EP, January 2025)</p>
     </header>
 
-    <p class="note">The players stream a smaller preview. Download saves the full WAV from Google Drive.</p>
+    <p class="note">The players stream a smaller preview. The EP and It’s Only Monday download the full WAV from Google Drive. Endling and The Middle download an M4A from this page.</p>
 
     <h2>The Grass is Turning Green Again</h2>
 
-    <article class="track">
+    <article class="track" style="--art: url('images/ep-cover.jpg')">
       <div class="track-top">
         <h3 class="title">1. The World</h3>
         <span class="meta">3:06</span>
@@ -196,7 +248,7 @@
       </div>
     </article>
 
-    <article class="track">
+    <article class="track" style="--art: url('images/ep-cover.jpg')">
       <div class="track-top">
         <h3 class="title">2. Midas</h3>
         <span class="meta">2:51</span>
@@ -211,7 +263,7 @@
       </div>
     </article>
 
-    <article class="track">
+    <article class="track" style="--art: url('images/ep-cover.jpg')">
       <div class="track-top">
         <h3 class="title">3. Nutribullet</h3>
         <span class="meta">3:37</span>
@@ -226,7 +278,7 @@
       </div>
     </article>
 
-    <article class="track">
+    <article class="track" style="--art: url('images/ep-cover.jpg')">
       <div class="track-top">
         <h3 class="title">4. Panther</h3>
         <span class="meta">4:18</span>
@@ -243,7 +295,7 @@
 
     <h2>Singles</h2>
 
-    <article class="track">
+    <article class="track no-art">
       <div class="track-top">
         <h3 class="title">It’s Only Monday</h3>
         <span class="meta">3:24 · Single, 2025</span>
@@ -258,22 +310,40 @@
       </div>
     </article>
 
-    <article class="single">
-      <img class="single-cover" src="images/endling.jpg" width="800" height="800" alt="Cover artwork for Endling: a slightly blurred photograph of a pigeon against a clear blue sky.">
-      <h3 class="title">Endling</h3>
-      <p class="pending">Single, 2026. Audio to follow.</p>
+    <article class="track" style="--art: url('images/endling.jpg')">
+      <div class="track-top">
+        <h3 class="title">Endling</h3>
+        <span class="meta">4:14 · Single, 2026</span>
+      </div>
+      <audio controls preload="none" title="Preview of Endling">
+        <source src="audio/endling.mp3" type="audio/mpeg">
+        Your browser can’t play this preview. Use the download button instead.
+      </audio>
+      <div class="row">
+        <a class="download" href="audio/endling.m4a" download>Download Endling</a>
+        <span class="size">M4A, 4.1 MB</span>
+      </div>
     </article>
 
-    <article class="single">
-      <img class="single-cover" src="images/the-middle.jpg" width="800" height="800" alt="Cover artwork for The Middle: a collage with pale foliage, a black panel, overlapping blue and pink heart shapes, and small symbols on a cream background.">
-      <h3 class="title">The Middle</h3>
-      <p class="pending">Single, 2025. Audio to follow.</p>
+    <article class="track" style="--art: url('images/the-middle.jpg')">
+      <div class="track-top">
+        <h3 class="title">The Middle</h3>
+        <span class="meta">4:33 · Single, 2025</span>
+      </div>
+      <audio controls preload="none" title="Preview of The Middle">
+        <source src="audio/the-middle.mp3" type="audio/mpeg">
+        Your browser can’t play this preview. Use the download button instead.
+      </audio>
+      <div class="row">
+        <a class="download" href="audio/the-middle.m4a" download>Download The Middle</a>
+        <span class="size">M4A, 4.5 MB</span>
+      </div>
     </article>
 
     <h2>Get in touch</h2>
     <footer>
       <p>Questions, interviews or session requests: <a href="mailto:goodhealthband@gmail.com">goodhealthband@gmail.com</a></p>
-      <p class="fine">Preview files are compressed MP3s for listening on this page. The download buttons give the original WAV.</p>
+      <p class="fine">Preview files are compressed MP3s for listening on this page. WAV downloads are the original files. Endling and The Middle download as M4A.</p>
     </footer>
   </div>
   <script>
