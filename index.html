@@ -347,6 +347,11 @@
     }
     .now-play:hover { background: var(--accent); color: var(--accent-ink); }
     .now-play:disabled { background: var(--ink); }
+    .now-play .icon-play,
+    .now-play .icon-pause { display: none; }
+    .now-play .icon-play { display: block; }
+    .now-play.is-playing .icon-play { display: none; }
+    .now-play.is-playing .icon-pause { display: block; }
     .now-progress {
       grid-area: progress;
       display: flex;
@@ -573,8 +578,8 @@
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 5h2.2v14H6V5zm3.2 7L19 19V5L9.2 12z"/></svg>
       </button>
       <button type="button" class="now-btn now-play" id="now-play" aria-label="Play">
-        <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
-        <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" hidden><path fill="currentColor" d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
+        <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 6.5v11l9-5.5z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 6h3.2v12H7V6zm6.8 0H17v12h-3.2V6z"/></svg>
       </button>
       <button type="button" class="now-btn now-next" id="now-next" aria-label="Next track">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 5h2.2v14H16V5zM5 19l9.8-7L5 5v14z"/></svg>
@@ -604,8 +609,6 @@
       var elapsedEl = document.getElementById("now-elapsed");
       var totalEl = document.getElementById("now-total");
       var vol = document.getElementById("now-vol");
-      var iconPlay = playBtn.querySelector(".icon-play");
-      var iconPause = playBtn.querySelector(".icon-pause");
       var current = null;
       var scrubbing = false;
       var painting = false;
@@ -656,10 +659,7 @@
         var index = players.indexOf(current);
         prevBtn.disabled = index <= 0;
         nextBtn.disabled = index < 0 || index >= players.length - 1;
-        var playing = !current.paused && !current.ended;
-        playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
-        iconPlay.hidden = playing;
-        iconPause.hidden = !playing;
+        syncPlayButton();
         var duration = current.duration;
         var known = isFinite(duration) && duration > 0;
         seek.disabled = !known;
@@ -704,6 +704,13 @@
         measure();
       }
 
+      function syncPlayButton() {
+        var name = current ? trackName(current) : "";
+        var playing = !!(current && !current.paused && !current.ended);
+        playBtn.classList.toggle("is-playing", playing);
+        playBtn.setAttribute("aria-label", (playing ? "Pause " : "Play ") + name);
+      }
+
       function render() {
         paintMeta();
         updateVisibility();
@@ -721,9 +728,13 @@
             if (other !== audio) other.pause();
           });
           current = audio;
+          syncPlayButton();
           render();
         });
-        audio.addEventListener("pause", render);
+        audio.addEventListener("pause", function () {
+          syncPlayButton();
+          render();
+        });
         audio.addEventListener("timeupdate", function () {
           if (audio === current) render();
         });
@@ -738,6 +749,7 @@
           if (audio === current) render();
         });
         audio.addEventListener("ended", function () {
+          syncPlayButton();
           if (current !== audio) return;
           var index = players.indexOf(audio);
           if (index >= 0 && index < players.length - 1) playFromStart(players[index + 1]);
