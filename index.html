@@ -223,9 +223,9 @@
       right: 0;
       bottom: 0;
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) auto;
       grid-template-areas:
-        "identity identity"
+        "identity side"
         "progress progress"
         "transport transport";
       align-items: center;
@@ -400,37 +400,82 @@
       border-radius: 50%;
       background: var(--ink);
     }
-    .now-volume {
-      display: none;
-      grid-area: volume;
+    .now-side {
+      grid-area: side;
+      display: flex;
       align-items: center;
       justify-content: flex-end;
+      gap: 14px;
+    }
+    .now-volume {
+      display: none;
+      align-items: center;
       gap: 8px;
       color: var(--muted);
     }
     .now-vol { width: 96px; }
-    a.now-dl {
-      color: inherit;
+    .now-dl {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
       text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 650;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .now-dl:hover { filter: brightness(1.06); }
+    .now-dl-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
     .now-art:focus-visible,
     .now-title:focus-visible,
     .now-btn:focus-visible,
     .now-seek:focus-visible,
-    .now-vol:focus-visible {
+    .now-vol:focus-visible,
+    .now-dl:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
     }
     @media (min-width: 760px) {
       .now {
-        grid-template-columns: minmax(0, 1fr) minmax(280px, 440px) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) minmax(240px, 420px) auto;
         grid-template-areas:
-          "identity transport volume"
+          "identity transport side"
           ". progress .";
         padding: 12px 22px calc(12px + env(safe-area-inset-bottom));
       }
       .now-volume { display: flex; }
       .now-transport { justify-content: center; }
+      .now-dl {
+        width: auto;
+        height: 36px;
+        padding: 0 14px;
+        border-radius: 8px;
+      }
+      .now-dl-label {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+        clip: auto;
+      }
     }
   </style>
 </head>
@@ -588,18 +633,21 @@
       <button type="button" class="now-btn now-next" id="now-next" aria-label="Next track">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 5h2.2v14H16V5zM5 19l9.8-7L5 5v14z"/></svg>
       </button>
-      <a class="now-btn now-dl" id="now-dl" href="#" aria-label="Download" title="Download">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M11 3h2v8.2l2.6-2.6 1.4 1.4L12 15.1 6.9 10l1.4-1.4L11 11.2V3zM5 18h14v2H5v-2z"/></svg>
-      </a>
     </div>
     <div class="now-progress">
       <span class="now-time now-elapsed" id="now-elapsed">0:00</span>
       <input class="now-seek" id="now-seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Playback position" disabled>
       <span class="now-time now-total" id="now-total">0:00</span>
     </div>
-    <div class="now-volume">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 9h3.2L12 5.2v13.6L7.2 15H4V9zm10.2 3a3.2 3.2 0 0 0-1.7-2.8v5.6a3.2 3.2 0 0 0 1.7-2.8z"/></svg>
-      <input class="now-vol" id="now-vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+    <div class="now-side">
+      <div class="now-volume">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 9h3.2L12 5.2v13.6L7.2 15H4V9zm10.2 3a3.2 3.2 0 0 0-1.7-2.8v5.6a3.2 3.2 0 0 0 1.7-2.8z"/></svg>
+        <input class="now-vol" id="now-vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+      </div>
+      <a class="now-dl" id="now-dl" href="#">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M11 3h2v8.2l2.6-2.6 1.4 1.4L12 15.1 6.9 10l1.4-1.4L11 11.2V3zM5 18h14v2H5v-2z"/></svg>
+        <span class="now-dl-label">Download</span>
+      </a>
     </div>
   </div>
   <script>
@@ -718,10 +766,8 @@
         var source = cardOf(current).querySelector("a.download");
         if (!source) return;
         var name = trackName(current);
-        var label = "Download " + name;
         dl.href = source.href;
-        dl.setAttribute("aria-label", label);
-        dl.title = label;
+        dl.setAttribute("aria-label", "Download " + name);
         if (source.hasAttribute("download")) {
           dl.setAttribute("download", source.getAttribute("download"));
           dl.removeAttribute("target");
