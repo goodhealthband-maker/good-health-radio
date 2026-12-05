@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Good Health — Radio downloads</title>
   <meta name="description" content="Six-piece post-punk / alt-rock band from London and Cambridge. Listen and download tracks for radio play.">
   <link rel="icon" href="images/ep-cover.jpg" type="image/jpeg">
@@ -211,6 +211,218 @@
       font-size: 0.8rem;
       margin-top: 16px;
     }
+    body.now-open .wrap {
+      padding-bottom: calc(80px + var(--now-h, 0px));
+    }
+
+    .now {
+      --now-h: 0px;
+      position: fixed;
+      z-index: 30;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas:
+        "identity identity"
+        "progress progress"
+        "transport transport";
+      align-items: center;
+      gap: 8px 12px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: #1a2118;
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.35);
+      color: var(--ink);
+      transform: translateY(calc(100% + env(safe-area-inset-bottom)));
+      transition: transform 0.24s ease;
+      pointer-events: none;
+    }
+    .now.is-open {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .now { transition: none; }
+    }
+    .now-identity {
+      grid-area: identity;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .now-art,
+    .now-title,
+    .now-btn {
+      font: inherit;
+      color: inherit;
+    }
+    .now-art {
+      flex: 0 0 auto;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #242b20;
+    }
+    .now-thumb {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-position: center;
+      background-size: cover;
+      filter: grayscale(1) brightness(0.9) contrast(1.05);
+    }
+    .now-thumb.is-wash {
+      filter: none;
+      background-image: none;
+      background:
+        radial-gradient(ellipse 90% 70% at 12% 0%, rgba(201, 211, 106, 0.32), transparent 58%),
+        radial-gradient(ellipse 80% 90% at 100% 100%, rgba(120, 128, 104, 0.45), transparent 52%),
+        linear-gradient(155deg, #3c4534, #1a2118 68%);
+    }
+    .now-copy { min-width: 0; flex: 1; }
+    .now-title {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      text-align: left;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .now-title:hover,
+    .now-art:hover .now-thumb { filter: grayscale(1) brightness(1.05); }
+    .now-title:hover { filter: none; color: var(--accent); }
+    .now-band {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.75rem;
+      line-height: 1.2;
+    }
+    .now-transport {
+      grid-area: transport;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .now-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .now-btn:hover { color: var(--accent); }
+    .now-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+      color: inherit;
+    }
+    .now-play {
+      width: 48px;
+      height: 48px;
+      background: var(--ink);
+      color: var(--accent-ink);
+    }
+    .now-play:hover { background: var(--accent); color: var(--accent-ink); }
+    .now-play:disabled { background: var(--ink); }
+    .now-progress {
+      grid-area: progress;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .now-time {
+      flex: 0 0 auto;
+      min-width: 2.6em;
+      color: var(--faint);
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+    .now-seek,
+    .now-vol {
+      -webkit-appearance: none;
+      appearance: none;
+      margin: 0;
+      height: 16px;
+      border-radius: 999px;
+      background-color: transparent;
+      background-image: linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--line), var(--line));
+      background-size: var(--fill, 0%) 4px, 100% 4px;
+      background-position: left center, left center;
+      background-repeat: no-repeat;
+      cursor: pointer;
+    }
+    .now-seek { flex: 1 1 auto; min-width: 0; }
+    .now-seek::-webkit-slider-thumb,
+    .now-vol::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+    .now-seek::-moz-range-thumb,
+    .now-vol::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+    .now-volume {
+      display: none;
+      grid-area: volume;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      color: var(--muted);
+    }
+    .now-vol { width: 96px; }
+    .now-art:focus-visible,
+    .now-title:focus-visible,
+    .now-btn:focus-visible,
+    .now-seek:focus-visible,
+    .now-vol:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    @media (min-width: 760px) {
+      .now {
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 440px) minmax(0, 1fr);
+        grid-template-areas:
+          "identity transport volume"
+          ". progress .";
+        padding: 12px 22px calc(12px + env(safe-area-inset-bottom));
+      }
+      .now-volume { display: flex; }
+      .now-transport { justify-content: center; }
+    }
   </style>
 </head>
 <body>
@@ -346,13 +558,254 @@
       <p class="fine">Preview files are compressed MP3s for listening on this page. WAV downloads are the original files. Endling and The Middle download as M4A.</p>
     </footer>
   </div>
+  <div class="now" id="now-playing" role="region" aria-label="Now playing" aria-hidden="true" inert>
+    <div class="now-identity">
+      <button type="button" class="now-art" id="now-art" aria-label="Back to track">
+        <span class="now-thumb" id="now-thumb" aria-hidden="true"></span>
+      </button>
+      <div class="now-copy">
+        <button type="button" class="now-title" id="now-title">Track</button>
+        <p class="now-band">Good Health</p>
+      </div>
+    </div>
+    <div class="now-transport">
+      <button type="button" class="now-btn now-prev" id="now-prev" aria-label="Previous track">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 5h2.2v14H6V5zm3.2 7L19 19V5L9.2 12z"/></svg>
+      </button>
+      <button type="button" class="now-btn now-play" id="now-play" aria-label="Play">
+        <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" hidden><path fill="currentColor" d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
+      </button>
+      <button type="button" class="now-btn now-next" id="now-next" aria-label="Next track">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 5h2.2v14H16V5zM5 19l9.8-7L5 5v14z"/></svg>
+      </button>
+    </div>
+    <div class="now-progress">
+      <span class="now-time now-elapsed" id="now-elapsed">0:00</span>
+      <input class="now-seek" id="now-seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Playback position" disabled>
+      <span class="now-time now-total" id="now-total">0:00</span>
+    </div>
+    <div class="now-volume">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 9h3.2L12 5.2v13.6L7.2 15H4V9zm10.2 3a3.2 3.2 0 0 0-1.7-2.8v5.6a3.2 3.2 0 0 0 1.7-2.8z"/></svg>
+      <input class="now-vol" id="now-vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+    </div>
+  </div>
   <script>
-    document.addEventListener("play", function (event) {
-      var players = document.querySelectorAll("audio");
-      for (var i = 0; i < players.length; i++) {
-        if (players[i] !== event.target) players[i].pause();
+    (function () {
+      var players = Array.prototype.slice.call(document.querySelectorAll("article.track audio"));
+      var bar = document.getElementById("now-playing");
+      var thumb = document.getElementById("now-thumb");
+      var artBtn = document.getElementById("now-art");
+      var titleBtn = document.getElementById("now-title");
+      var playBtn = document.getElementById("now-play");
+      var prevBtn = document.getElementById("now-prev");
+      var nextBtn = document.getElementById("now-next");
+      var seek = document.getElementById("now-seek");
+      var elapsedEl = document.getElementById("now-elapsed");
+      var totalEl = document.getElementById("now-total");
+      var vol = document.getElementById("now-vol");
+      var iconPlay = playBtn.querySelector(".icon-play");
+      var iconPause = playBtn.querySelector(".icon-pause");
+      var current = null;
+      var scrubbing = false;
+      var painting = false;
+
+      function cardOf(audio) {
+        return audio.closest("article.track");
       }
-    }, true);
+
+      function trackName(audio) {
+        var heading = cardOf(audio).querySelector(".title");
+        var text = heading ? heading.textContent.replace(/^\s*\d+\.\s*/, "") : "Track";
+        return text.trim();
+      }
+
+      function formatTime(seconds) {
+        if (!isFinite(seconds) || seconds < 0) seconds = 0;
+        var whole = Math.floor(seconds);
+        var m = Math.floor(whole / 60);
+        var s = whole % 60;
+        return m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function fill(input) {
+        var max = Number(input.max);
+        var value = Number(input.value);
+        var pct = max > 0 ? (value / max) * 100 : 0;
+        input.style.setProperty("--fill", pct + "%");
+      }
+
+      function engaged(audio) {
+        if (!audio) return false;
+        return !audio.paused || audio.ended || audio.currentTime > 0.25;
+      }
+
+      function paintMeta() {
+        if (!current) return;
+        var name = trackName(current);
+        titleBtn.textContent = name;
+        artBtn.setAttribute("aria-label", "Back to " + name);
+        var card = cardOf(current);
+        if (card.classList.contains("no-art")) {
+          thumb.classList.add("is-wash");
+          thumb.style.backgroundImage = "";
+        } else {
+          thumb.classList.remove("is-wash");
+          thumb.style.backgroundImage = card.style.getPropertyValue("--art");
+        }
+        var index = players.indexOf(current);
+        prevBtn.disabled = index <= 0;
+        nextBtn.disabled = index < 0 || index >= players.length - 1;
+        var playing = !current.paused && !current.ended;
+        playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
+        iconPlay.hidden = playing;
+        iconPause.hidden = !playing;
+        var duration = current.duration;
+        var known = isFinite(duration) && duration > 0;
+        seek.disabled = !known;
+        seek.max = known ? duration : 0;
+        if (!scrubbing) {
+          painting = true;
+          seek.value = known ? current.currentTime : 0;
+          painting = false;
+        }
+        seek.setAttribute("aria-valuemin", "0");
+        seek.setAttribute("aria-valuemax", known ? String(Math.round(duration)) : "0");
+        seek.setAttribute("aria-valuenow", String(Math.round(current.currentTime || 0)));
+        seek.setAttribute("aria-valuetext", formatTime(current.currentTime) + " of " + formatTime(known ? duration : 0));
+        elapsedEl.textContent = formatTime(current.currentTime);
+        totalEl.textContent = formatTime(known ? duration : 0);
+        fill(seek);
+        vol.value = current.muted ? 0 : current.volume;
+        fill(vol);
+      }
+
+      function measure() {
+        var height = bar.getBoundingClientRect().height;
+        document.documentElement.style.setProperty("--now-h", height + "px");
+      }
+
+      function cardOnScreen(card) {
+        if (card.dataset.inView === "1") return true;
+        if (card.dataset.inView === "0") return false;
+        var rect = card.getBoundingClientRect();
+        var visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+        return visible >= rect.height * 0.45;
+      }
+
+      function updateVisibility() {
+        var card = current ? cardOf(current) : null;
+        var show = !!(current && engaged(current) && card && !cardOnScreen(card));
+        bar.classList.toggle("is-open", show);
+        document.body.classList.toggle("now-open", show);
+        bar.setAttribute("aria-hidden", show ? "false" : "true");
+        if (show) bar.removeAttribute("inert");
+        else bar.setAttribute("inert", "");
+        measure();
+      }
+
+      function render() {
+        paintMeta();
+        updateVisibility();
+      }
+
+      function playFromStart(audio) {
+        audio.currentTime = 0;
+        var pending = audio.play();
+        if (pending && pending.catch) pending.catch(function () {});
+      }
+
+      players.forEach(function (audio) {
+        audio.addEventListener("play", function () {
+          players.forEach(function (other) {
+            if (other !== audio) other.pause();
+          });
+          current = audio;
+          render();
+        });
+        audio.addEventListener("pause", render);
+        audio.addEventListener("timeupdate", function () {
+          if (audio === current) render();
+        });
+        audio.addEventListener("loadedmetadata", function () {
+          if (audio === current) render();
+        });
+        audio.addEventListener("durationchange", function () {
+          if (audio === current) render();
+        });
+        audio.addEventListener("volumechange", function () {
+          if (!current) current = audio;
+          if (audio === current) render();
+        });
+        audio.addEventListener("ended", function () {
+          if (current !== audio) return;
+          var index = players.indexOf(audio);
+          if (index >= 0 && index < players.length - 1) playFromStart(players[index + 1]);
+          else render();
+        });
+      });
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            entry.target.dataset.inView = entry.isIntersecting && entry.intersectionRatio >= 0.45 ? "1" : "0";
+          });
+          updateVisibility();
+        }, { threshold: [0, 0.2, 0.45, 0.7, 1] });
+        players.forEach(function (audio) { observer.observe(cardOf(audio)); });
+      }
+
+      playBtn.addEventListener("click", function () {
+        if (!current) return;
+        if (current.paused || current.ended) {
+          if (current.ended || current.currentTime >= (current.duration || Infinity) - 0.05) current.currentTime = 0;
+          var pending = current.play();
+          if (pending && pending.catch) pending.catch(function () {});
+        } else {
+          current.pause();
+        }
+      });
+
+      prevBtn.addEventListener("click", function () {
+        if (!current) return;
+        var index = players.indexOf(current);
+        if (index > 0) playFromStart(players[index - 1]);
+      });
+
+      nextBtn.addEventListener("click", function () {
+        if (!current) return;
+        var index = players.indexOf(current);
+        if (index >= 0 && index < players.length - 1) playFromStart(players[index + 1]);
+      });
+
+      function jumpToCard() {
+        if (!current) return;
+        cardOf(current).scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      artBtn.addEventListener("click", jumpToCard);
+      titleBtn.addEventListener("click", jumpToCard);
+
+      seek.addEventListener("pointerdown", function () { scrubbing = true; });
+      window.addEventListener("pointerup", function () { scrubbing = false; });
+      seek.addEventListener("input", function () {
+        if (painting || !current || seek.disabled) return;
+        current.currentTime = Number(seek.value);
+        elapsedEl.textContent = formatTime(current.currentTime);
+        fill(seek);
+      });
+
+      vol.addEventListener("input", function () {
+        var level = Number(vol.value);
+        players.forEach(function (audio) {
+          audio.muted = level === 0;
+          audio.volume = level;
+        });
+        fill(vol);
+      });
+      fill(vol);
+
+      window.addEventListener("resize", measure);
+    })();
   </script>
 </body>
 </html>
