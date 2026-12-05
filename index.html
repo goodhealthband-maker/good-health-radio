@@ -7,25 +7,47 @@
   <meta name="description" content="Six-piece post-punk / alt-rock band from London and Cambridge. Listen and download tracks for radio play.">
   <link rel="icon" href="images/ep-cover.jpg" type="image/jpeg">
   <style>
+    @font-face {
+      font-family: "Alte Haas Grotesk";
+      src: url("fonts/AlteHaasGroteskRegular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Alte Haas Grotesk";
+      src: url("fonts/AlteHaasGroteskBold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
     :root {
-      --bg: #10140f;
-      --bg-card: #1a2118;
-      --ink: #efece2;
-      --muted: #b3b8a8;
-      --faint: #8a907e;
-      --line: #2c3528;
-      --accent: #c9d36a;
-      --accent-ink: #161910;
+      --bg: #000000;
+      --bg-card: #121212;
+      --ink: #f5f5f5;
+      --muted: #d0d0d0;
+      --faint: #a3a3a3;
+      --line: #2e2e2e;
+      --gh-blue: #00378f;
+      --gh-yellow: #f9ce3f;
+      /* Blue fills the controls. Yellow is the text on that blue, and also links and focus rings on the dark page. */
+      --accent: var(--gh-yellow);
+      --accent-fill: var(--gh-blue);
+      --accent-ink: var(--gh-yellow);
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
     html { background: var(--bg); }
     body {
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-family: "Alte Haas Grotesk", Helvetica, Arial, sans-serif;
+      font-synthesis-style: none;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
     }
     /* Quiet grey wash of the EP painting, behind the whole page. */
     body::before {
@@ -34,7 +56,7 @@
       z-index: -2;
       inset: -48px;
       background: url("images/ep-cover.jpg") center / cover no-repeat;
-      filter: grayscale(1) blur(32px) brightness(0.8);
+      filter: grayscale(1) saturate(0) blur(32px) brightness(0.45);
       pointer-events: none;
     }
     body::after {
@@ -42,7 +64,7 @@
       position: fixed;
       z-index: -1;
       inset: 0;
-      background: rgba(16, 20, 15, 0.7);
+      background: rgba(0, 0, 0, 0.82);
       pointer-events: none;
     }
     a { color: inherit; }
@@ -87,7 +109,11 @@
       font-size: 0.85rem;
       letter-spacing: 0.02em;
     }
-    .pill:hover { border-color: var(--accent); color: var(--accent); }
+    .pill:hover {
+      background: var(--accent-fill);
+      border-color: var(--gh-yellow);
+      color: var(--gh-yellow);
+    }
     .cover {
       display: block;
       width: 100%;
@@ -114,7 +140,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--faint);
-      font-weight: 600;
+      font-weight: 700;
       margin: 36px 0 14px;
       border-top: 1px solid var(--line);
       padding-top: 28px;
@@ -134,32 +160,29 @@
       position: absolute;
       z-index: 0;
       inset: -24px;
-      background-color: #242b20;
+      background-color: #111111;
       background-image: var(--art);
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
-      filter: grayscale(1) blur(11px) brightness(1.25) contrast(1.05);
+      filter: grayscale(1) saturate(0) blur(11px) brightness(0.72) contrast(1.05);
     }
     .track::after {
       content: "";
       position: absolute;
       z-index: 0;
       inset: 0;
-      background: rgba(12, 16, 11, 0.5);
+      background: rgba(0, 0, 0, 0.62);
     }
     .track > * {
       position: relative;
       z-index: 1;
     }
-    /* It’s Only Monday has no cover yet: a quiet olive wash, not a fake image. */
+    /* It’s Only Monday has no cover yet: a plain charcoal surface. */
     .track.no-art::before {
       background-image: none;
-      background:
-        radial-gradient(ellipse 90% 70% at 12% 0%, rgba(201, 211, 106, 0.32), transparent 58%),
-        radial-gradient(ellipse 80% 90% at 100% 100%, rgba(120, 128, 104, 0.45), transparent 52%),
-        linear-gradient(155deg, #3c4534, #1a2118 68%);
-      filter: grayscale(0.55) blur(8px);
+      background: #141414;
+      filter: none;
     }
     .track-top {
       display: flex;
@@ -170,7 +193,7 @@
     }
     .title {
       font-size: 1.15rem;
-      font-weight: 650;
+      font-weight: 700;
       letter-spacing: -0.02em;
       margin: 0;
     }
@@ -192,14 +215,15 @@
     .download {
       display: inline-block;
       padding: 10px 18px;
-      background: var(--accent);
+      background: var(--accent-fill);
       color: var(--accent-ink);
+      box-shadow: inset 0 0 0 1px var(--gh-yellow);
       text-decoration: none;
       border-radius: 8px;
       font-size: 0.88rem;
-      font-weight: 650;
+      font-weight: 700;
     }
-    .download:hover { filter: brightness(1.06); }
+    .download:hover { filter: brightness(1.18); }
     .size { color: var(--faint); font-size: 0.8rem; }
     footer {
       margin-top: 8px;
@@ -231,7 +255,7 @@
       align-items: center;
       gap: 8px 12px;
       padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-      background: #1a2118;
+      background: #0d0d0d;
       border-top: 1px solid var(--line);
       box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.35);
       color: var(--ink);
@@ -268,7 +292,7 @@
       border-radius: 6px;
       overflow: hidden;
       cursor: pointer;
-      background: #242b20;
+      background: #161616;
     }
     .now-thumb {
       display: block;
@@ -276,15 +300,11 @@
       height: 100%;
       background-position: center;
       background-size: cover;
-      filter: grayscale(1) brightness(0.9) contrast(1.05);
     }
     .now-thumb.is-wash {
       filter: none;
       background-image: none;
-      background:
-        radial-gradient(ellipse 90% 70% at 12% 0%, rgba(201, 211, 106, 0.32), transparent 58%),
-        radial-gradient(ellipse 80% 90% at 100% 100%, rgba(120, 128, 104, 0.45), transparent 52%),
-        linear-gradient(155deg, #3c4534, #1a2118 68%);
+      background: #141414;
     }
     .now-copy { min-width: 0; flex: 1; }
     .now-title {
@@ -296,7 +316,7 @@
       border: 0;
       background: none;
       text-align: left;
-      font-weight: 650;
+      font-weight: 700;
       letter-spacing: -0.02em;
       font-size: 0.95rem;
       line-height: 1.2;
@@ -305,9 +325,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .now-title:hover,
-    .now-art:hover .now-thumb { filter: grayscale(1) brightness(1.05); }
-    .now-title:hover { filter: none; color: var(--accent); }
+    .now-title:hover { color: var(--accent); }
     .now-band {
       margin: 2px 0 0;
       color: var(--muted);
@@ -333,20 +351,34 @@
       background: transparent;
       cursor: pointer;
     }
-    .now-btn:hover { color: var(--accent); }
+    .now-btn:hover:not(:disabled) {
+      background: var(--accent-fill);
+      color: var(--gh-yellow);
+    }
     .now-btn:disabled {
       opacity: 0.35;
       cursor: default;
       color: inherit;
     }
+    .now-prev,
+    .now-next,
+    .now-prev:hover,
+    .now-next:hover,
+    .now-prev:focus,
+    .now-next:focus,
+    .now-prev:disabled,
+    .now-next:disabled {
+      color: var(--gh-yellow);
+    }
     .now-play {
       width: 48px;
       height: 48px;
-      background: var(--ink);
-      color: var(--accent-ink);
+      background: var(--accent-fill);
+      color: var(--gh-yellow);
+      box-shadow: inset 0 0 0 1px var(--gh-yellow);
     }
-    .now-play:hover { background: var(--accent); color: var(--accent-ink); }
-    .now-play:disabled { background: var(--ink); }
+    .now-play:hover:not(:disabled) { filter: brightness(1.18); color: var(--gh-yellow); }
+    .now-play:disabled { background: var(--ink); color: var(--bg); box-shadow: none; }
     .now-play .icon-play,
     .now-play .icon-pause { display: none; }
     .now-play .icon-play { display: block; }
@@ -375,7 +407,7 @@
       height: 16px;
       border-radius: 999px;
       background-color: transparent;
-      background-image: linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--line), var(--line));
+      background-image: linear-gradient(var(--accent-fill), var(--accent-fill)), linear-gradient(var(--line), var(--line));
       background-size: var(--fill, 0%) 4px, 100% 4px;
       background-position: left center, left center;
       background-repeat: no-repeat;
@@ -390,7 +422,7 @@
       height: 12px;
       border: 0;
       border-radius: 50%;
-      background: var(--ink);
+      background: var(--gh-yellow);
     }
     .now-seek::-moz-range-thumb,
     .now-vol::-moz-range-thumb {
@@ -398,7 +430,7 @@
       height: 12px;
       border: 0;
       border-radius: 50%;
-      background: var(--ink);
+      background: var(--gh-yellow);
     }
     .now-side {
       grid-area: side;
@@ -411,7 +443,7 @@
       display: none;
       align-items: center;
       gap: 8px;
-      color: var(--muted);
+      color: var(--gh-yellow);
     }
     .now-vol { width: 96px; }
     .now-dl {
@@ -423,15 +455,16 @@
       height: 44px;
       padding: 0;
       border-radius: 999px;
-      background: var(--accent);
-      color: var(--accent-ink);
+      background: var(--accent-fill);
+      color: var(--gh-yellow);
+      box-shadow: inset 0 0 0 1px var(--gh-yellow);
       text-decoration: none;
       font-size: 0.82rem;
-      font-weight: 650;
+      font-weight: 700;
       line-height: 1;
       white-space: nowrap;
     }
-    .now-dl:hover { filter: brightness(1.06); }
+    .now-dl:hover { filter: brightness(1.18); }
     .now-dl-label {
       position: absolute;
       width: 1px;
