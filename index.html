@@ -360,6 +360,16 @@
       cursor: default;
       color: inherit;
     }
+    .now-prev,
+    .now-next,
+    .now-prev:hover,
+    .now-next:hover,
+    .now-prev:focus,
+    .now-next:focus,
+    .now-prev:disabled,
+    .now-next:disabled {
+      color: var(--gh-yellow);
+    }
     .now-play {
       width: 48px;
       height: 48px;
@@ -433,7 +443,7 @@
       display: none;
       align-items: center;
       gap: 8px;
-      color: var(--muted);
+      color: var(--gh-yellow);
     }
     .now-vol { width: 96px; }
     .now-dl {
