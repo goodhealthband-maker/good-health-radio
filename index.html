@@ -30,9 +30,10 @@
       --line: #2c3528;
       --gh-blue: #00378f;
       --gh-yellow: #f9ce3f;
-      /* Yellow carries accents on the dark page. Blue is the text on yellow, where it stays readable. */
+      /* Blue fills the controls. Yellow is the text on that blue, and also links and focus rings on the dark page. */
       --accent: var(--gh-yellow);
-      --accent-ink: var(--gh-blue);
+      --accent-fill: var(--gh-blue);
+      --accent-ink: var(--gh-yellow);
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
@@ -108,7 +109,11 @@
       font-size: 0.85rem;
       letter-spacing: 0.02em;
     }
-    .pill:hover { border-color: var(--accent); color: var(--accent); }
+    .pill:hover {
+      background: var(--accent-fill);
+      border-color: var(--gh-yellow);
+      color: var(--gh-yellow);
+    }
     .cover {
       display: block;
       width: 100%;
@@ -213,14 +218,15 @@
     .download {
       display: inline-block;
       padding: 10px 18px;
-      background: var(--accent);
+      background: var(--accent-fill);
       color: var(--accent-ink);
+      box-shadow: inset 0 0 0 1px var(--gh-yellow);
       text-decoration: none;
       border-radius: 8px;
       font-size: 0.88rem;
       font-weight: 700;
     }
-    .download:hover { filter: brightness(1.06); }
+    .download:hover { filter: brightness(1.18); }
     .size { color: var(--faint); font-size: 0.8rem; }
     footer {
       margin-top: 8px;
@@ -354,7 +360,10 @@
       background: transparent;
       cursor: pointer;
     }
-    .now-btn:hover { color: var(--accent); }
+    .now-btn:hover:not(:disabled) {
+      background: var(--accent-fill);
+      color: var(--gh-yellow);
+    }
     .now-btn:disabled {
       opacity: 0.35;
       cursor: default;
@@ -363,11 +372,12 @@
     .now-play {
       width: 48px;
       height: 48px;
-      background: var(--ink);
-      color: var(--accent-ink);
+      background: var(--accent-fill);
+      color: var(--gh-yellow);
+      box-shadow: inset 0 0 0 1px var(--gh-yellow);
     }
-    .now-play:hover { background: var(--accent); color: var(--accent-ink); }
-    .now-play:disabled { background: var(--ink); }
+    .now-play:hover:not(:disabled) { filter: brightness(1.18); color: var(--gh-yellow); }
+    .now-play:disabled { background: var(--ink); color: var(--bg); box-shadow: none; }
     .now-play .icon-play,
     .now-play .icon-pause { display: none; }
     .now-play .icon-play { display: block; }
@@ -396,7 +406,7 @@
       height: 16px;
       border-radius: 999px;
       background-color: transparent;
-      background-image: linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--line), var(--line));
+      background-image: linear-gradient(var(--accent-fill), var(--accent-fill)), linear-gradient(var(--line), var(--line));
       background-size: var(--fill, 0%) 4px, 100% 4px;
       background-position: left center, left center;
       background-repeat: no-repeat;
@@ -411,7 +421,7 @@
       height: 12px;
       border: 0;
       border-radius: 50%;
-      background: var(--ink);
+      background: var(--gh-yellow);
     }
     .now-seek::-moz-range-thumb,
     .now-vol::-moz-range-thumb {
@@ -419,7 +429,7 @@
       height: 12px;
       border: 0;
       border-radius: 50%;
-      background: var(--ink);
+      background: var(--gh-yellow);
     }
     .now-side {
       grid-area: side;
@@ -444,15 +454,16 @@
       height: 44px;
       padding: 0;
       border-radius: 999px;
-      background: var(--accent);
-      color: var(--accent-ink);
+      background: var(--accent-fill);
+      color: var(--gh-yellow);
+      box-shadow: inset 0 0 0 1px var(--gh-yellow);
       text-decoration: none;
       font-size: 0.82rem;
       font-weight: 700;
       line-height: 1;
       white-space: nowrap;
     }
-    .now-dl:hover { filter: brightness(1.06); }
+    .now-dl:hover { filter: brightness(1.18); }
     .now-dl-label {
       position: absolute;
       width: 1px;
