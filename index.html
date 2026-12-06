@@ -224,6 +224,24 @@
       font-weight: 700;
     }
     .download:hover { filter: brightness(1.18); }
+    .ep-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+    }
+    .download-ep {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .download-ep svg { display: block; flex: 0 0 auto; }
+    .download-ep:disabled { cursor: progress; opacity: 0.75; }
+    .ep-error {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
     .size { color: var(--faint); font-size: 0.8rem; }
     footer {
       margin-top: 8px;
@@ -531,6 +549,13 @@
     <p class="note">The players stream a smaller preview. The EP and It’s Only Monday download the full WAV from Google Drive. Endling and The Middle download an M4A from this page.</p>
 
     <h2>The Grass is Turning Green Again</h2>
+    <p class="ep-actions">
+      <button type="button" class="download download-ep" id="download-ep">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M11 3h2v8.2l2.6-2.6 1.4 1.4L12 15.1 6.9 10l1.4-1.4L11 11.2V3zM5 18h14v2H5v-2z"/></svg>
+        <span id="download-ep-label" aria-live="polite">Download EP</span>
+      </button>
+      <span class="ep-error" id="download-ep-error" role="status"></span>
+    </p>
 
     <article class="track" style="--art: url('images/ep-cover.jpg')">
       <div class="track-top">
@@ -929,5 +954,6 @@
       window.addEventListener("resize", measure);
     })();
   </script>
+  <script type="module" src="ep-download.js"></script>
 </body>
 </html>
