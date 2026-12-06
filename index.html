@@ -193,13 +193,14 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 4px 12px;
       margin-bottom: 12px;
     }
     .title-line {
       display: flex;
-      align-items: center;
-      flex-wrap: wrap;
+      align-items: baseline;
+      flex-wrap: nowrap;
       gap: 8px;
       min-width: 0;
     }
@@ -210,17 +211,14 @@
       margin: 0;
     }
     .top-played {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--gh-blue);
+      padding: 0;
+      border: 0;
+      background: none;
       color: var(--gh-yellow);
       font-family: inherit;
-      font-size: 0.68rem;
+      font-size: 1rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      line-height: 1.4;
+      line-height: 1.2;
       white-space: nowrap;
     }
     .meta { color: var(--faint); font-size: 0.8rem; white-space: nowrap; }
