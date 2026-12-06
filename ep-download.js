@@ -8,9 +8,15 @@ var TRACKS = [
   { name: "Panther.wav", url: "audio/panther.wav" }
 ];
 
+var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdPrDI00C__40-6MMCDrybkE1m-YTapblKWCWYYbX2B2yXIkg/formResponse";
 var button = document.getElementById("download-ep");
 var label = document.getElementById("download-ep-label");
 var errorEl = document.getElementById("download-ep-error");
+var modal = document.getElementById("ep-modal");
+var form = document.getElementById("ep-email-form");
+var emailInput = document.getElementById("ep-email");
+var skipButton = document.getElementById("ep-skip");
+var modalOpen = false;
 
 function setLabel(text) {
   label.textContent = text;
@@ -101,7 +107,71 @@ function saveBlob(blob) {
   setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
 }
 
-button.addEventListener("click", async function () {
+function notifyForm(email) {
+  try {
+    var body = new URLSearchParams();
+    body.set("entry.794350417", "Full EP zip");
+    if (email) body.set("entry.1891535579", email);
+    fetch(FORM_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: body.toString()
+    }).catch(function () {});
+  } catch (err) { /* the download still proceeds */ }
+}
+
+function focusable() {
+  return [emailInput, form.querySelector(".ep-submit"), skipButton];
+}
+
+function onModalKeydown(event) {
+  if (!modalOpen) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeAndDownload("");
+    return;
+  }
+  if (event.key !== "Tab") return;
+  var nodes = focusable();
+  var first = nodes[0];
+  var last = nodes[nodes.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+function openModal() {
+  if (modalOpen || button.disabled) return;
+  modalOpen = true;
+  emailInput.value = "";
+  modal.hidden = false;
+  requestAnimationFrame(function () { modal.classList.add("is-open"); });
+  document.addEventListener("keydown", onModalKeydown);
+  emailInput.focus();
+}
+
+function closeModal() {
+  if (!modalOpen) return;
+  modalOpen = false;
+  modal.classList.remove("is-open");
+  document.removeEventListener("keydown", onModalKeydown);
+  button.focus();
+  var finish = function () { modal.hidden = true; };
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) finish();
+  else setTimeout(finish, 220);
+}
+
+function closeAndDownload(email) {
+  closeModal();
+  startDownload(email);
+}
+
+async function startDownload(email) {
   if (button.disabled) return;
   button.disabled = true;
   button.setAttribute("aria-busy", "true");
@@ -110,6 +180,7 @@ button.addEventListener("click", async function () {
   var writable = null;
   try {
     writable = await chooseOutput();
+    notifyForm(email);
     var total = await measure();
     var zip = downloadZip(inputs(total, function (pct) {
       setLabel("Zipping… " + pct + "%");
@@ -132,4 +203,25 @@ button.addEventListener("click", async function () {
     button.disabled = false;
     button.removeAttribute("aria-busy");
   }
+}
+
+button.addEventListener("click", function () {
+  openModal();
+});
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+  closeAndDownload(emailInput.value.trim());
+});
+
+skipButton.addEventListener("click", function () {
+  closeAndDownload("");
+});
+
+modal.addEventListener("click", function (event) {
+  if (event.target === modal) closeAndDownload("");
 });
