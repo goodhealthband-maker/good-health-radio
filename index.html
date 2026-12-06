@@ -193,14 +193,33 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 4px 12px;
       margin-bottom: 12px;
+    }
+    .title-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: nowrap;
+      gap: 8px;
+      min-width: 0;
     }
     .title {
       font-size: 1.15rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       margin: 0;
+    }
+    .top-played {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--gh-yellow);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
     }
     .meta { color: var(--faint); font-size: 0.8rem; white-space: nowrap; }
     audio {
@@ -549,6 +568,23 @@
     .now-play .icon-play { display: block; }
     .now-play.is-playing .icon-play { display: none; }
     .now-play.is-playing .icon-pause { display: block; }
+    .now.needs-gesture .now-play { animation: tap-pulse 1.2s ease-in-out infinite; }
+    @keyframes tap-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .now.needs-gesture .now-play { animation: none; }
+    }
+    .now-cue {
+      margin: 2px 0 0;
+      color: var(--gh-yellow);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .now.needs-gesture .now-band { display: none; }
     .now-progress {
       grid-area: progress;
       display: flex;
@@ -699,10 +735,13 @@
 
     <article class="track no-art">
       <div class="track-top">
-        <h3 class="title">It’s Only Monday</h3>
+        <div class="title-line">
+          <h3 class="title">It’s Only Monday</h3>
+          <span class="top-played">Top played</span>
+        </div>
         <span class="meta">3:24 · 28 April 2025</span>
       </div>
-      <audio controls preload="none" data-popular title="Preview of It’s Only Monday">
+      <audio controls preload="auto" data-popular title="Preview of It’s Only Monday">
         <source src="audio/its-only-monday.mp3" type="audio/mpeg">
         Your browser can’t play this preview. Use the download button instead.
       </audio>
@@ -827,6 +866,7 @@
       <div class="now-copy">
         <button type="button" class="now-title" id="now-title">Track</button>
         <p class="now-band">Good Health</p>
+        <p class="now-cue" id="now-cue" hidden>Tap anywhere to play</p>
       </div>
     </div>
     <div class="now-transport">
@@ -951,7 +991,7 @@
       }
 
       function updateVisibility() {
-        var show = !!(current && engaged(current));
+        var show = !!(current && (engaged(current) || bar.classList.contains("needs-gesture")));
         bar.classList.toggle("is-open", show);
         document.body.classList.toggle("now-open", show);
         bar.setAttribute("aria-hidden", show ? "false" : "true");
@@ -1004,6 +1044,11 @@
             if (other !== audio) other.pause();
           });
           current = audio;
+          if (audio.hasAttribute("data-popular")) {
+            bar.classList.remove("needs-gesture");
+            var cue = document.getElementById("now-cue");
+            if (cue) cue.hidden = true;
+          }
           syncPlayButton();
           render();
         });
@@ -1085,34 +1130,94 @@
       window.addEventListener("resize", measure);
 
       var featured = document.querySelector("audio[data-popular]");
-      function startFeatured() {
-        if (!featured) return;
-        if (featured.currentTime > 0.25 && !featured.paused) return;
-        featured.currentTime = 0;
-        var pending = featured.play();
-        if (pending && pending.catch) pending.catch(function () {});
-      }
+      var cue = document.getElementById("now-cue");
+      var gestureTypes = ["pointerdown", "touchstart", "click", "keydown"];
+      var gestureArmed = false;
+
       function isDownloadControl(node) {
         return !!(node && node.closest && node.closest("#download-ep, a.download, #now-dl"));
       }
-      function armFeaturedGesture() {
-        function onFirst(event) {
-          document.removeEventListener("click", onFirst, true);
-          document.removeEventListener("keydown", onFirst, true);
-          var other = event.target && event.target.closest && event.target.closest("audio");
-          if (isDownloadControl(event.target) || (other && other !== featured)) {
-            event.preventDefault();
-            event.stopPropagation();
-          }
-          startFeatured();
-        }
-        document.addEventListener("click", onFirst, true);
-        document.addEventListener("keydown", onFirst, true);
+
+      function showTapCue() {
+        if (!featured) return;
+        current = featured;
+        bar.classList.add("needs-gesture");
+        if (cue) cue.hidden = false;
+        render();
       }
+
+      function disarmGesture() {
+        gestureTypes.forEach(function (type) {
+          document.removeEventListener(type, onFirstGesture, true);
+        });
+        gestureArmed = false;
+      }
+
+      function armGesture() {
+        if (gestureArmed) return;
+        gestureArmed = true;
+        gestureTypes.forEach(function (type) {
+          document.addEventListener(type, onFirstGesture, true);
+        });
+      }
+
+      function swallowFollowingClick(event) {
+        document.removeEventListener("click", swallowFollowingClick, true);
+        event.preventDefault();
+        event.stopPropagation();
+      }
+
+      function clearSwallowAfterClick() {
+        document.removeEventListener("pointerup", clearSwallowAfterClick, true);
+        document.removeEventListener("touchend", clearSwallowAfterClick, true);
+        setTimeout(function () {
+          document.removeEventListener("click", swallowFollowingClick, true);
+        }, 0);
+      }
+
+      function onFirstGesture(event) {
+        var pending;
+        try {
+          pending = featured.play();
+        } catch (err) {
+          pending = Promise.reject(err);
+        }
+        disarmGesture();
+        var other = event.target && event.target.closest && event.target.closest("audio");
+        var block = isDownloadControl(event.target) || (other && other !== featured);
+        if (block) {
+          event.preventDefault();
+          event.stopPropagation();
+          if (event.type === "pointerdown" || event.type === "touchstart") {
+            document.addEventListener("click", swallowFollowingClick, true);
+            document.addEventListener("pointerup", clearSwallowAfterClick, true);
+            document.addEventListener("touchend", clearSwallowAfterClick, true);
+          }
+        }
+        if (pending && pending.catch) {
+          pending.catch(function () {
+            showTapCue();
+            armGesture();
+          });
+        }
+      }
+
       if (featured) {
-        var attempt = featured.play();
-        if (attempt && attempt.catch) attempt.catch(armFeaturedGesture);
-        else armFeaturedGesture();
+        var attempt;
+        try {
+          attempt = featured.play();
+        } catch (err) {
+          attempt = Promise.reject(err);
+        }
+        if (attempt && attempt.then) {
+          attempt.then(function () { disarmGesture(); }).catch(function () {
+            showTapCue();
+            armGesture();
+          });
+        } else {
+          showTapCue();
+          armGesture();
+        }
       }
     })();
   </script>
