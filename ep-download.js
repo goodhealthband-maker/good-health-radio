@@ -16,7 +16,13 @@ var modal = document.getElementById("ep-modal");
 var form = document.getElementById("ep-email-form");
 var emailInput = document.getElementById("ep-email");
 var skipButton = document.getElementById("ep-skip");
+var closeButton = document.getElementById("ep-close");
 var modalOpen = false;
+var hideToken = 0;
+var opener = null;
+var pending = null;
+var CHOICE_KEY = "gh-download-choice";
+var EMAIL_KEY = "gh-download-email";
 
 function setLabel(text) {
   label.textContent = text;
@@ -107,10 +113,10 @@ function saveBlob(blob) {
   setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
 }
 
-function notifyForm(email) {
+function notifyForm(trackLabel, email) {
   try {
     var body = new URLSearchParams();
-    body.set("entry.794350417", "Full EP zip");
+    body.set("entry.794350417", trackLabel);
     if (email) body.set("entry.1891535579", email);
     fetch(FORM_URL, {
       method: "POST",
@@ -122,14 +128,14 @@ function notifyForm(email) {
 }
 
 function focusable() {
-  return [emailInput, form.querySelector(".ep-submit"), skipButton];
+  return [closeButton, emailInput, form.querySelector(".ep-submit"), skipButton];
 }
 
 function onModalKeydown(event) {
   if (!modalOpen) return;
   if (event.key === "Escape") {
     event.preventDefault();
-    closeAndDownload("");
+    cancelModal();
     return;
   }
   if (event.key !== "Tab") return;
@@ -146,11 +152,14 @@ function onModalKeydown(event) {
 }
 
 function openModal() {
-  if (modalOpen || button.disabled) return;
+  if (modalOpen) return;
   modalOpen = true;
+  hideToken += 1;
   emailInput.value = "";
   modal.hidden = false;
-  requestAnimationFrame(function () { modal.classList.add("is-open"); });
+  requestAnimationFrame(function () {
+    if (modalOpen) modal.classList.add("is-open");
+  });
   document.addEventListener("keydown", onModalKeydown);
   emailInput.focus();
 }
@@ -160,15 +169,84 @@ function closeModal() {
   modalOpen = false;
   modal.classList.remove("is-open");
   document.removeEventListener("keydown", onModalKeydown);
-  button.focus();
-  var finish = function () { modal.hidden = true; };
+  if (opener && typeof opener.focus === "function") opener.focus();
+  var token = hideToken;
+  var finish = function () {
+    if (token !== hideToken || modalOpen) return;
+    modal.hidden = true;
+  };
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) finish();
   else setTimeout(finish, 220);
 }
 
-function closeAndDownload(email) {
+function cancelModal() {
   closeModal();
-  startDownload(email);
+  pending = null;
+}
+
+function actionFrom(control) {
+  if (control.id === "download-ep") return { kind: "ep", label: "Full EP zip" };
+  if (control.id === "now-dl") {
+    var playing = document.getElementById("now-title");
+    return {
+      kind: "file",
+      label: playing && playing.textContent.trim() ? playing.textContent.trim() : "Track",
+      href: control.href,
+      blank: control.target === "_blank",
+      download: control.getAttribute("download")
+    };
+  }
+  var card = control.closest("article.track");
+  var heading = card ? card.querySelector(".title") : null;
+  var name = heading ? heading.textContent.replace(/^\s*\d+\.\s*/, "").trim() : "Track";
+  return {
+    kind: "file",
+    label: name,
+    href: control.href,
+    blank: control.target === "_blank",
+    download: control.getAttribute("download")
+  };
+}
+
+function launchFile(action) {
+  if (action.blank) {
+    window.open(action.href, "_blank", "noopener,noreferrer");
+    return;
+  }
+  var link = document.createElement("a");
+  link.href = action.href;
+  if (action.download !== null) link.setAttribute("download", action.download || "");
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+function proceed(email) {
+  var action = pending;
+  closeModal();
+  if (!action) return;
+  notifyForm(action.label, email);
+  if (action.kind === "ep") startDownload(email);
+  else launchFile(action);
+}
+
+function onDownloadClick(event) {
+  var control = event.target.closest("#download-ep, a.download, #now-dl");
+  if (!control) return;
+  if (control.id === "download-ep" && control.disabled) return;
+  var action = actionFrom(control);
+  var choice = sessionStorage.getItem(CHOICE_KEY);
+  if (choice) {
+    if (control.tagName === "A") event.preventDefault();
+    notifyForm(action.label, sessionStorage.getItem(EMAIL_KEY) || "");
+    if (action.kind === "ep") startDownload(sessionStorage.getItem(EMAIL_KEY) || "");
+    else launchFile(action);
+    return;
+  }
+  event.preventDefault();
+  opener = control;
+  pending = action;
+  openModal();
 }
 
 async function startDownload(email) {
@@ -180,7 +258,6 @@ async function startDownload(email) {
   var writable = null;
   try {
     writable = await chooseOutput();
-    notifyForm(email);
     var total = await measure();
     var zip = downloadZip(inputs(total, function (pct) {
       setLabel("Zipping… " + pct + "%");
@@ -205,9 +282,7 @@ async function startDownload(email) {
   }
 }
 
-button.addEventListener("click", function () {
-  openModal();
-});
+document.addEventListener("click", onDownloadClick);
 
 form.addEventListener("submit", function (event) {
   event.preventDefault();
@@ -215,13 +290,22 @@ form.addEventListener("submit", function (event) {
     form.reportValidity();
     return;
   }
-  closeAndDownload(emailInput.value.trim());
+  var email = emailInput.value.trim();
+  sessionStorage.setItem(CHOICE_KEY, "email");
+  sessionStorage.setItem(EMAIL_KEY, email);
+  proceed(email);
 });
 
 skipButton.addEventListener("click", function () {
-  closeAndDownload("");
+  sessionStorage.setItem(CHOICE_KEY, "skip");
+  sessionStorage.removeItem(EMAIL_KEY);
+  proceed("");
+});
+
+closeButton.addEventListener("click", function () {
+  cancelModal();
 });
 
 modal.addEventListener("click", function (event) {
-  if (event.target === modal) closeAndDownload("");
+  if (event.target === modal) cancelModal();
 });
