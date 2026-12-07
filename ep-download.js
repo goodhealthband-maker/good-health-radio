@@ -1,11 +1,11 @@
 import { downloadZip } from "./vendor/client-zip.js";
 
-var ZIP_NAME = "Good Health - The Grass Is Turning Green Again.zip";
+var ZIP_NAME = "The Grass is Turning Green Again - Good Health.zip";
 var TRACKS = [
-  { name: "The World.wav", url: "audio/the-world.wav" },
-  { name: "Midas.wav", url: "audio/midas.wav" },
-  { name: "Nutribullet.wav", url: "audio/nutribullet.wav" },
-  { name: "Panther.wav", url: "audio/panther.wav" }
+  { name: "The World - Good Health.wav", url: "audio/the-world.wav" },
+  { name: "Midas - Good Health.wav", url: "audio/midas.wav" },
+  { name: "Nutribullet - Good Health.wav", url: "audio/nutribullet.wav" },
+  { name: "Panther - Good Health.wav", url: "audio/panther.wav" }
 ];
 
 var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdPrDI00C__40-6MMCDrybkE1m-YTapblKWCWYYbX2B2yXIkg/formResponse";
