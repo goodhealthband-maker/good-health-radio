@@ -180,7 +180,7 @@
       position: relative;
       z-index: 1;
     }
-    /* It’s Only Monday has no cover yet: a plain charcoal surface. */
+    /* A track with no cover uses a plain charcoal surface. */
     .track.no-art::before {
       background-image: none;
       background: #141414;
@@ -735,7 +735,22 @@
 
     <h2>Singles</h2>
 
-    <article class="track no-art">
+    <article class="track" style="--art: url('images/this-dont-feel-quite-right.jpg')">
+      <div class="track-top">
+        <h3 class="title">This Don’t Feel Quite Right</h3>
+        <span class="meta">4:25</span>
+      </div>
+      <audio controls preload="none" title="Preview of This Don’t Feel Quite Right">
+        <source src="audio/this-dont-feel-quite-right.m4a" type="audio/mp4">
+        Your browser can’t play this preview. Use the download button instead.
+      </audio>
+      <div class="row">
+        <a class="download" href="audio/this-dont-feel-quite-right.m4a" download="This Don't Feel Quite Right - Good Health.m4a">Download This Don’t Feel Quite Right</a>
+        <span class="size">M4A, 4.1 MB</span>
+      </div>
+    </article>
+
+    <article class="track" style="--art: url('images/its-only-monday.jpg')">
       <div class="track-top">
         <div class="title-line">
           <h3 class="title">It’s Only Monday</h3>
@@ -856,7 +871,7 @@
     <h2>Get in touch</h2>
     <footer>
       <p>Questions, interviews or session requests: <a href="mailto:goodhealthband@gmail.com">goodhealthband@gmail.com</a></p>
-      <p class="fine">Preview files are compressed MP3s for listening on this page. WAV downloads are the original files. Endling and The Middle download as M4A.</p>
+      <p class="fine">Preview files are compressed for listening on this page. WAV downloads are the original files. This Don’t Feel Quite Right, Endling and The Middle download as M4A.</p>
     </footer>
   </div>
   <div class="now" id="now-playing" role="region" aria-label="Now playing" aria-hidden="true" inert>
@@ -1227,7 +1242,7 @@
     <form class="ep-modal-card" id="ep-email-form" role="dialog" aria-modal="true" aria-labelledby="ep-modal-title">
       <button type="button" class="ep-close" id="ep-close" aria-label="Close">×</button>
       <h2 id="ep-modal-title">Want to keep up to date with Good Health?</h2>
-      <p>Drop your email and we'll let you know about new music and gigs.</p>
+      <p>Drop your email and we’ll let you know about new music and gigs.</p>
       <label class="visually-hidden" for="ep-email">Email</label>
       <input id="ep-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
       <button type="submit" class="ep-submit">Submit</button>
